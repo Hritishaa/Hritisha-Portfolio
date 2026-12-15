@@ -1,10 +1,9 @@
-import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Inter as FontSans, Plus_Jakarta_Sans as FontDisplay } from "next/font/google";
+import { Inter as FontSans, Bebas_Neue as FontBebas } from "next/font/google";
 import "./globals.css";
 
 const fontSans = FontSans({
@@ -12,9 +11,10 @@ const fontSans = FontSans({
   variable: "--font-sans",
 });
 
-const fontDisplay = FontDisplay({
+const fontBebas = FontBebas({
+  weight: "400",
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-bebas",
 });
 
 export const metadata: Metadata = {
@@ -47,10 +47,6 @@ export const metadata: Metadata = {
     title: `${DATA.name}`,
     card: "summary_large_image",
   },
-  verification: {
-    google: "",
-    yandex: "",
-  },
 };
 
 export default function RootLayout({
@@ -62,15 +58,14 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased max-w-2xl mx-auto py-12 sm:py-24 px-6",
+          "min-h-screen bg-background font-sans antialiased",
           fontSans.variable,
-          fontDisplay.variable
+          fontBebas.variable
         )}
       >
-        <ThemeProvider attribute="class" defaultTheme="light">
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <TooltipProvider delayDuration={0}>
             {children}
-            <Navbar />
           </TooltipProvider>
         </ThemeProvider>
       </body>

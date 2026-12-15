@@ -63,7 +63,7 @@ export default function RootLayout({
           fontBebas.variable
         )}
       >
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           <TooltipProvider delayDuration={0}>
             {children}
           </TooltipProvider>

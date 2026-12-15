@@ -56,6 +56,9 @@ const config = {
           foreground: "hsl(var(--card-foreground))",
         },
         brand: "#E63620",
+        paper: "rgb(var(--paper) / <alpha-value>)",
+        "paper-2": "rgb(var(--paper-2) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
       },
       keyframes: {
         "accordion-down": {

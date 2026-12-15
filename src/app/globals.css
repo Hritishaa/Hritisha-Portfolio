@@ -4,30 +4,41 @@
 
 @layer base {
   :root {
-    --background: 0 0% 7%;
-    --foreground: 0 0% 96%;
-    --card: 0 0% 10%;
-    --card-foreground: 0 0% 96%;
-    --popover: 0 0% 10%;
-    --popover-foreground: 0 0% 96%;
-    --primary: 0 0% 96%;
-    --primary-foreground: 0 0% 7%;
-    --secondary: 0 0% 14%;
-    --secondary-foreground: 0 0% 96%;
-    --muted: 0 0% 14%;
-    --muted-foreground: 0 0% 55%;
-    --accent: 14 83% 52%;
-    --accent-foreground: 0 0% 96%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 96%;
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
-    --ring: 14 83% 52%;
+    --paper: 243 238 228;
+    --paper-2: 234 227 213;
+    --ink: 22 19 16;
+    --tape-bg: 22 19 16;
+    --tape-fg: 243 238 228;
+
+    --background: 40 36% 92%;
+    --foreground: 30 16% 7%;
+    --card: 40 36% 95%;
+    --card-foreground: 30 16% 7%;
+    --popover: 40 36% 95%;
+    --popover-foreground: 30 16% 7%;
+    --primary: 30 16% 7%;
+    --primary-foreground: 40 36% 92%;
+    --secondary: 38 28% 86%;
+    --secondary-foreground: 30 16% 7%;
+    --muted: 38 28% 86%;
+    --muted-foreground: 30 8% 38%;
+    --accent: 7 80% 51%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 35 18% 80%;
+    --input: 35 18% 80%;
+    --ring: 7 80% 51%;
     --radius: 0.25rem;
   }
 
-  /* Force dark always — this is a dark editorial design */
   .dark {
+    --paper: 17 17 17;
+    --paper-2: 12 12 12;
+    --ink: 245 243 238;
+    --tape-bg: 245 240 232;
+    --tape-fg: 17 17 17;
+
     --background: 0 0% 7%;
     --foreground: 0 0% 96%;
     --card: 0 0% 10%;
@@ -40,13 +51,13 @@
     --secondary-foreground: 0 0% 96%;
     --muted: 0 0% 14%;
     --muted-foreground: 0 0% 55%;
-    --accent: 14 83% 52%;
+    --accent: 7 80% 51%;
     --accent-foreground: 0 0% 96%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 96%;
     --border: 0 0% 18%;
     --input: 0 0% 18%;
-    --ring: 14 83% 52%;
+    --ring: 7 80% 51%;
   }
 }
 
@@ -54,63 +65,114 @@
   * { @apply border-border; }
   body { @apply bg-background text-foreground overflow-x-hidden; }
   html { scroll-behavior: smooth; }
+  ::selection { background: #E63620; color: white; }
 }
 
-/* Grid texture used on sections */
 .grid-bg {
-  background-color: #111111;
+  background-color: rgb(var(--paper));
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    linear-gradient(rgb(var(--ink) / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--ink) / 0.045) 1px, transparent 1px);
   background-size: 36px 36px;
 }
 
-/* Tape / sticker label aesthetic */
+.spotlight {
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 40%), rgba(230, 54, 32, 0.13), transparent 60%);
+}
+
 .tape-label {
-  background: #f5f0e8;
-  color: #111;
+  background: rgb(var(--tape-bg));
+  color: rgb(var(--tape-fg));
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 2px 10px;
+  padding: 3px 10px;
   display: inline-block;
   transform: rotate(-1.5deg);
-  box-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+  box-shadow: 2px 2px 0 rgba(230, 54, 32, 0.9);
 }
 
-/* Ghost heading behind sections */
 .ghost-text {
   position: absolute;
   font-family: var(--font-bebas);
-  font-size: clamp(80px, 14vw, 180px);
+  font-size: clamp(80px, 14vw, 200px);
   line-height: 1;
   letter-spacing: -0.02em;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.05);
+  -webkit-text-stroke: 1px rgb(var(--ink) / 0.09);
   user-select: none;
   pointer-events: none;
   white-space: nowrap;
 }
 
-/* Marquee container */
-.marquee-track {
-  display: flex;
-  white-space: nowrap;
-  animation: marquee 28s linear infinite;
-  width: max-content;
-}
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes marquee-reverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes caret { 50% { opacity: 0; } }
+@keyframes type-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
 
+.marquee-track,
 .marquee-track-reverse {
   display: flex;
   white-space: nowrap;
-  animation: marquee-reverse 32s linear infinite;
   width: max-content;
+  animation: marquee 30s linear infinite;
+}
+.marquee-track-reverse { animation-name: marquee-reverse; }
+.marquee-wrap:hover .marquee-track,
+.marquee-wrap:hover .marquee-track-reverse { animation-play-state: paused; }
+
+.caret::after {
+  content: "▋";
+  margin-left: 2px;
+  color: #E63620;
+  animation: caret 1s steps(1) infinite;
 }
 
-/* Project image panels */
+.type-line {
+  clip-path: inset(0 100% 0 0);
+  animation: type-line 0.7s steps(24) forwards;
+}
+
+.spin-slow { animation: spin-slow 18s linear infinite; }
+.bob { animation: bob 2s ease-in-out infinite; }
+
+.shimmer-text {
+  background: linear-gradient(90deg, #E63620 0%, #E63620 40%, #ff9a7a 50%, #E63620 60%, #E63620 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+
+.underline-sweep {
+  background-image: linear-gradient(#E63620, #E63620);
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.underline-sweep:hover { background-size: 100% 2px; }
+
 .project-visual {
   position: relative;
   overflow: hidden;
-  background: #161616;
+  background: #0d0d0d;
+}
+.project-visual > svg {
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .project-visual > svg { transform: scale(1.06); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .type-line { clip-path: none; }
 }

@@ -168,7 +168,102 @@
 }
 .group:hover .project-visual > svg { transform: scale(1.06); }
 
+/* ───────── Film grain: a fixed noise layer for a printed-paper feel ───────── */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+.dark .grain { opacity: 0.11; mix-blend-mode: screen; filter: invert(1); }
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ───────── Custom cursor (only on fine pointers, set by <Cursor/>) ───────── */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor [role="button"] { cursor: none; }
+html.has-cursor input,
+html.has-cursor textarea { cursor: text; }
+
+/* ───────── Theme switch: circular wipe through the View Transitions API ───────── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ───────── Bento glow: border and wash that follow the pointer ───────── */
+.glow-card {
+  position: relative;
+  isolation: isolate;
+}
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(360px circle at var(--gx, -200px) var(--gy, -200px), rgba(230, 54, 32, 0.9), transparent 45%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  z-index: 2;
+}
+.glow-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--gx, -200px) var(--gy, -200px), rgba(230, 54, 32, 0.08), transparent 50%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  z-index: -1;
+}
+.glow-card:hover::before,
+.glow-card:hover::after { opacity: 1; }
+
+/* Outline display type that fills on hover (footer wordmark) */
+.outline-fill {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(var(--ink) / 0.25);
+  background: linear-gradient(#E63620, #E63620) no-repeat 0 100% / 100% 0%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-size 0.9s cubic-bezier(0.22, 1, 0.36, 1), -webkit-text-stroke-color 0.6s;
+}
+.outline-fill:hover { background-size: 100% 100%; -webkit-text-stroke-color: #E63620; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@keyframes pulse-ring { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(2.6); opacity: 0; } }
+.pulse-dot { position: relative; }
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: pulse-ring 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .grain { animation: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -176,3 +271,111 @@
   }
   .type-line { clip-path: none; }
 }
+
+/* ═════════════════ Studio design (dark-first product UI) ═════════════════ */
+:root {
+  --s-bg: 250 250 250;
+  --s-fg: 10 10 11;
+  --s-mute: 82 82 91;
+  --s-shell: 234 234 236;
+  --s-panel: 255 255 255;
+  --s-line: 0 0 0;
+  --s-red: 205 28 24;
+}
+.dark {
+  --s-bg: 10 10 11;
+  --s-fg: 245 245 246;
+  --s-mute: 161 161 170;
+  --s-shell: 3 3 4;
+  --s-panel: 12 12 13;
+  --s-line: 255 255 255;
+}
+
+.font-display { font-family: "Cabinet Grotesk", var(--font-sans), ui-sans-serif, system-ui, sans-serif; }
+.font-satoshi { font-family: "Satoshi", var(--font-sans), ui-sans-serif, system-ui, sans-serif; }
+
+/* Metallic headline text, and the warm red accent phrase */
+.metal-text {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f1f1 34%, #b9b9b9 72%, #8a8a8a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+:root:not(.dark) .metal-text {
+  background-image: linear-gradient(180deg, #0a0a0b 0%, #27272a 55%, #63636b 100%);
+}
+.red-text {
+  background: linear-gradient(135deg, #ff8a73 0%, #cd1c18 50%, #7a1010 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glossy red button */
+.btn-gloss {
+  position: relative;
+  color: #fff;
+  background:
+    radial-gradient(80% 90% at 50% 0%, rgba(255, 255, 255, 0.14), transparent 70%),
+    radial-gradient(130% 150% at 50% -10%, #f15a45 0%, #cd1c18 45%, #b31614 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 0 0 1px rgba(241, 90, 69, 0.3),
+    0 0 0 1px rgba(0, 0, 0, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    0 14px 28px -10px rgba(205, 28, 24, 0.55);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s;
+}
+.btn-gloss:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-gloss:active { transform: translateY(0) scale(0.98); }
+
+.btn-ghost {
+  background: rgb(var(--s-line) / 0.04);
+  box-shadow: inset 0 0 0 1px rgb(var(--s-line) / 0.1), inset 0 1px 0 rgb(var(--s-line) / 0.06);
+  transition: background 0.25s, box-shadow 0.25s;
+}
+.btn-ghost:hover { background: rgb(var(--s-line) / 0.08); box-shadow: inset 0 0 0 1px rgb(var(--s-line) / 0.18); }
+
+/* Double-bezel surfaces: a dark shell with a hairline, holding a raised panel */
+.bezel {
+  background: rgb(var(--s-shell));
+  border: 1px solid rgb(var(--s-line) / 0.07);
+  border-radius: 22px;
+  padding: 3px;
+}
+.bezel-inner {
+  background: rgb(var(--s-panel));
+  border: 1px solid rgb(var(--s-line) / 0.075);
+  border-radius: 19px;
+  box-shadow: inset 0 1px 0 rgb(var(--s-line) / 0.04);
+}
+:root:not(.dark) .bezel { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px -18px rgba(0, 0, 0, 0.18); }
+
+/* Glossy red tile used for focus-area icons */
+.tile-red {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.22), transparent 55%),
+    linear-gradient(160deg, #f0533f 0%, #d42420 45%, #a5110f 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -18px 40px rgba(80, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.emboss {
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.5)) drop-shadow(0 6px 10px rgba(70, 0, 0, 0.45));
+}
+
+.s-hairline { border-color: rgb(var(--s-line) / 0.08); }
+.s-dots {
+  background-image: radial-gradient(rgb(var(--s-line) / 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@keyframes s-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.s-marquee { animation: s-marquee var(--dur, 50s) linear infinite; }
+.s-marquee-rev { animation: s-marquee var(--dur, 50s) linear infinite reverse; }
+.group\/marquee:hover .s-marquee,
+.group\/marquee:hover .s-marquee-rev { animation-play-state: paused; }
+
+@keyframes s-caret { 50% { opacity: 0; } }
+.s-caret { animation: s-caret 1s steps(1) infinite; }

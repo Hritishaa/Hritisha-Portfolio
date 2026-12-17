@@ -5,13 +5,26 @@ export const DATA = {
   name: "Hritisha Sahota",
   initials: "HS",
   url: "https://dillion.io",
-  location: "Noida, India",
+  location: "Mumbai, India",
   locationLink: "https://maps.app.goo.gl/z54BJJCRs2WBzbNk9",
   description:
-    "Technology Apprentice at Morgan Stanley, building observability platforms at scale. CSE student at Bennett University, DSA enthusiast, and lifelong builder.",
+    "Associate Engineer at Morgan Stanley, building global observability for trading platforms. Computer science graduate of Bennett University and DSA enthusiast.",
   summary:
-    "I'm a Technology Apprentice on the Core Observability & Trading Platform Squad at Morgan Stanley, where I architect cross-regional observability systems on Apache Kafka and Grafana Loki, serving 10,000+ global internal users across India, EMEA, and APAC. Before that, I built scalable backend systems at HERE Technologies and shipped ML platforms ranging from Vision Transformers for medical imaging to real-time emotion recognition. I'm currently a CSE student at Bennett University (CGPA 9.1/10.0), having solved 850+ DSA problems and placed in the top 9% globally on LeetCode. Outside of engineering, I'm a passionate dancer and piano enthusiast who finds her creative escape in cooking.",
+    "I'm an Associate Engineer at Morgan Stanley, where I build Order Pulse, a distributed observability pipeline for logs, traces and metrics across 8 global trading hubs. I joined full time in August 2026 after a year as a Technology Apprentice on the Core Observability & Trading Platform Squad. Before that, I built scalable backend systems at HERE Technologies and shipped ML platforms ranging from Vision Transformers for medical imaging to real-time emotion recognition. I studied computer science at Bennett University (CGPA 9.1/10.0), and I've solved 1000+ DSA problems and placed in the top 9% globally on LeetCode. Outside of engineering, I'm a passionate dancer and piano enthusiast who finds her creative escape in cooking.",
   avatarUrl: "/pro.jpeg",
+  // Homepage copy. Keep these in step with the resume.
+  status: "Associate Engineer · Morgan Stanley",
+  roles: ["distributed systems", "observability platforms", "backend APIs", "ML pipelines"],
+  manifesto:
+    "Associate Engineer at Morgan Stanley, building Order Pulse, an observability pipeline for logs, traces and metrics across 8 global trading hubs. Previously a Technology Apprentice on the firm's Core Observability & Trading Platform squad, and a backend engineering intern at HERE Technologies. Computer science graduate of Bennett University, focused on distributed systems, reliable APIs and production machine learning.",
+  stats: [
+    { value: 10000, decimals: 0, prefix: "", suffix: "+", label: "Global users served" },
+    { value: 1000, decimals: 0, prefix: "", suffix: "+", label: "DSA problems solved" },
+    { value: 9.1, decimals: 1, prefix: "", suffix: "", label: "CGPA out of 10" },
+    { value: 9, decimals: 0, prefix: "Top ", suffix: "%", label: "LeetCode globally" },
+  ],
+  leetcode: { peak: 1587, rank: "2473 / 28K+", contest: "Biweekly 128" },
+  outsideWork: "Dance, piano and cooking.",
   skills: [
     "Java",
     "C++",
@@ -78,18 +91,55 @@ export const DATA = {
   work: [
     {
       company: "Morgan Stanley",
+      highlights: ["8 global trading hubs", "Fluent Bit + Kafka", "Led a pod of 5+ engineers", "SECARC compliant"],
+      href: "https://www.morganstanley.com",
+      badges: [],
+      location: "Mumbai, India",
+      title: "Associate Engineer",
+      logoUrl: "/morgan.jpg",
+      start: "Aug 2026",
+      end: "Present",
+      description:
+        "Engineered Order Pulse, an end-to-end distributed observability pipeline processing high-throughput logs, traces and metrics across 8 global trading hubs. Co-owned the India market rollout of the Equities Indication Program (ESP). Acted as sole technical owner for the Northeast Business Continuity Plan (NEBCP). Managed the localized scaling of trading infrastructure for India enhancements. Partnered directly with APAC market traders to execute specialized regional features.",
+      points: [
+        {
+          label: "Global Observability Architecture (Order Pulse)",
+          text: "Engineered an end-to-end distributed observability pipeline processing high-throughput logs, traces, and metrics across 8 global trading hubs. Architected Fluent Bit log tailing and Kafka event streaming to drastically reduce diagnostic latency for global traders and production engineers.",
+        },
+        {
+          label: "Cross-Functional Product Delivery (ESP)",
+          text: "Co-owned the India market rollout of the Equities Indication Program (ESP). Evaluated and implemented highly secure API and non-API architectures, ensuring strict SECARC compliance and end-to-end encryption while driving alignment between operations and development teams.",
+        },
+        {
+          label: "Technical Leadership & Continuity Planning",
+          text: "Acted as sole technical owner for the Northeast Business Continuity Plan (NEBCP). Directed a pod of 5+ senior engineers through the complete SDLC, managing rigorous failover testing and deployment pipelines to guarantee zero-downtime reliability.",
+        },
+        {
+          label: "Infrastructure Scaling & Provisioning",
+          text: "Managed the localized scaling of trading infrastructure for India enhancements. Orchestrated the provisioning, configuration, and integration of regional load balancers, bare-metal servers, and fiber networks.",
+        },
+        {
+          label: "Global Stakeholder Engagement",
+          text: "Partnered directly with APAC market traders to execute specialized regional features. Regularly presented technical architecture and roadmap updates to global divisions, translating complex business requirements into actionable engineering milestones.",
+        },
+      ],
+    },
+    {
+      company: "Morgan Stanley",
+      highlights: ["10,000+ global users", "50% less manual auditing", "IN · EMEA · APAC", "Kafka + Grafana Loki"],
       href: "https://www.morganstanley.com",
       badges: [],
       location: "Mumbai, India",
       title: "Technology Apprentice – Core Observability & Trading Platform Squad",
       logoUrl: "/morgan.jpg",
       start: "Aug 2025",
-      end: "Present",
+      end: "Jul 2026",
       description:
         "Leading the end-to-end SDLC of internal enterprise applications for finance business processes, driving architecture strategies across India, EMEA, and APAC. Engineering data pipelines and web-scale database integrations that process millions of trade and telemetry events daily, serving 10,000+ global internal users. Architected a cross-regional observability platform using Apache Kafka and Grafana Loki, integrating custom-built solutions with third-party vendor tools. Embedded with cross-functional finance and trading stakeholders to deliver roadmaps that reduced manual auditing overhead by 50%, while triaging complex distributed system issues to ensure continuous uptime for critical trading operations.",
     },
     {
       company: "HERE Technologies",
+      highlights: ["28% lower latency", "Java · Spring Boot", "Docker + Jenkins CI/CD"],
       href: "https://www.here.com",
       badges: [],
       location: "Mumbai, India",
@@ -102,6 +152,7 @@ export const DATA = {
     },
     {
       company: "Placement Committee",
+      highlights: ["Placement drives", "Recruiter relations", "Interview prep"],
       href: "https://www.linkedin.com/company/career-services-center-bennett-university/mycompany/",
       badges: [],
       location: "Greater Noida",
@@ -114,6 +165,7 @@ export const DATA = {
     },
     {
       company: "Skillarena",
+      highlights: ["Client solutions", "Product demos"],
       badges: [],
       href: "https://skillarena.in",
       location: "Remote",
@@ -126,6 +178,7 @@ export const DATA = {
     },
     {
       company: "Student Cabinet",
+      highlights: ["Alumni mentorship", "Networking events"],
       href: "https://www.linkedin.com/company/scset-student-cabinet-bennett-university/?originalSubdomain=in",
       badges: [],
       location: "Greater Noida, India",
@@ -409,7 +462,7 @@ export const DATA = {
     {
       title: "Top 9% Globally on LeetCode",
       description:
-        "Solved 850+ DSA problems in C++ and Java, ranking in the top 9% globally (2473/28K+) in LeetCode Biweekly 128 with a peak rating of 1587.",
+        "Solved 1000+ DSA problems in C++ and Java, ranking in the top 9% globally (2473/28K+) in LeetCode Biweekly 128 with a peak rating of 1587.",
       icon: "code",
     },
     {

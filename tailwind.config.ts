@@ -20,6 +20,7 @@ const config = {
       fontFamily: {
         sans: ["var(--font-sans)", ...fontFamily.sans],
         bebas: ["var(--font-bebas)", ...fontFamily.sans],
+        mono: ["var(--font-mono)", ...fontFamily.mono],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -59,6 +60,13 @@ const config = {
         paper: "rgb(var(--paper) / <alpha-value>)",
         "paper-2": "rgb(var(--paper-2) / <alpha-value>)",
         ink: "rgb(var(--ink) / <alpha-value>)",
+        "s-bg": "rgb(var(--s-bg) / <alpha-value>)",
+        "s-fg": "rgb(var(--s-fg) / <alpha-value>)",
+        "s-mute": "rgb(var(--s-mute) / <alpha-value>)",
+        "s-shell": "rgb(var(--s-shell) / <alpha-value>)",
+        "s-panel": "rgb(var(--s-panel) / <alpha-value>)",
+        "s-line": "rgb(var(--s-line) / <alpha-value>)",
+        "s-red": "rgb(var(--s-red) / <alpha-value>)",
       },
       keyframes: {
         "accordion-down": {

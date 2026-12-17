@@ -14,14 +14,13 @@ const config = {
     container: {
       center: true,
       padding: "2rem",
-      screens: {
-        "2xl": "1400px",
-      },
+      screens: { "2xl": "1400px" },
     },
     extend: {
       fontFamily: {
         sans: ["var(--font-sans)", ...fontFamily.sans],
-        display: ["var(--font-display)", ...fontFamily.sans],
+        bebas: ["var(--font-bebas)", ...fontFamily.sans],
+        mono: ["var(--font-mono)", ...fontFamily.mono],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -57,11 +56,17 @@ const config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-      },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        brand: "#E63620",
+        paper: "rgb(var(--paper) / <alpha-value>)",
+        "paper-2": "rgb(var(--paper-2) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        "s-bg": "rgb(var(--s-bg) / <alpha-value>)",
+        "s-fg": "rgb(var(--s-fg) / <alpha-value>)",
+        "s-mute": "rgb(var(--s-mute) / <alpha-value>)",
+        "s-shell": "rgb(var(--s-shell) / <alpha-value>)",
+        "s-panel": "rgb(var(--s-panel) / <alpha-value>)",
+        "s-line": "rgb(var(--s-line) / <alpha-value>)",
+        "s-red": "rgb(var(--s-red) / <alpha-value>)",
       },
       keyframes: {
         "accordion-down": {
@@ -72,20 +77,30 @@ const config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        wave: {
-          "0%": { transform: "rotate(0deg)" },
-          "10%": { transform: "rotate(14deg)" },
-          "20%": { transform: "rotate(-8deg)" },
-          "30%": { transform: "rotate(14deg)" },
-          "40%": { transform: "rotate(-4deg)" },
-          "50%": { transform: "rotate(10deg)" },
-          "60%, 100%": { transform: "rotate(0deg)" },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
+        "marquee-reverse": {
+          from: { transform: "translateX(-50%)" },
+          to: { transform: "translateX(0)" },
+        },
+        "float-slow": {
+          "0%, 100%": { transform: "translateY(0px) rotate(var(--tw-rotate, 0deg))" },
+          "50%": { transform: "translateY(-10px) rotate(var(--tw-rotate, 0deg))" },
+        },
+        "float-mid": {
+          "0%, 100%": { transform: "translateY(0px) rotate(var(--tw-rotate, 0deg))" },
+          "50%": { transform: "translateY(-8px) rotate(var(--tw-rotate, 0deg))" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        wave: "wave 2.5s ease-in-out infinite",
+        marquee: "marquee 28s linear infinite",
+        "marquee-reverse": "marquee-reverse 28s linear infinite",
+        "float-slow": "float-slow 6s ease-in-out infinite",
+        "float-mid": "float-mid 4.5s ease-in-out infinite",
       },
     },
   },

@@ -1,282 +1,213 @@
-import { HackathonCard } from "@/components/hackathon-card";
-import BlurFade from "@/components/magicui/blur-fade";
-import BlurFadeText from "@/components/magicui/blur-fade-text";
-import { ProjectCard } from "@/components/project-card";
-import { ResumeCard } from "@/components/resume-card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
+import { AIVisual, SatelliteVisual, ScanVisual, WaveVisual } from "@/components/editorial/visuals";
+import { CertificateFan } from "@/components/studio/certificates";
+import { ContactCard, FooterLine } from "@/components/studio/contact";
+import { Dock, TopBar } from "@/components/studio/dock";
+import { ExperienceStory } from "@/components/studio/experience";
+import { Ide, type IdeFile } from "@/components/studio/ide";
+import { DynamicIsland } from "@/components/studio/island";
+import { PortfolioHead } from "@/components/studio/primitives";
+import { ProfileBento } from "@/components/studio/profile";
+import { ProjectGrid, type Project } from "@/components/studio/projects";
 import { DATA } from "@/data/resume";
-import { Code2Icon, TrophyIcon } from "lucide-react";
-import Link from "next/link";
-import Markdown from "react-markdown";
+import type { ReactNode } from "react";
 
-const BLUR_FADE_DELAY = 0.04;
+const socials = Object.values(DATA.contact.social)
+  .filter((s) => s.navbar)
+  .map((s) => ({
+    name: s.name === "Leetcode" ? "LeetCode" : s.name,
+    url: s.url,
+    handle: s.url.replace(/\/$/, "").split("/").pop() ?? "",
+  }));
+
+const [lung, moodsync, sumart, satellite] = DATA.projects;
+const firstLink = (p: (typeof DATA.projects)[number]) => (p.links as readonly { href: string }[])[0]?.href;
+
+const projects: Project[] = [
+  {
+    title: lung.title,
+    category: "Machine learning · Medical imaging",
+    year: "2025",
+    summary: "Hybrid Vision Transformer and CNN models for detecting lung cancer in high-resolution medical images.",
+    description: lung.description,
+    stack: lung.technologies,
+    facts: [
+      { label: "Architecture", value: "ViT + CNN" },
+      { label: "Optimised for", value: "Inference" },
+    ],
+    visual: <ScanVisual />,
+  },
+  {
+    title: moodsync.title,
+    category: "Computer vision · Real-time",
+    summary: "Real-time emotion recognition from images, at 77% accuracy with sub-second latency.",
+    description: moodsync.description,
+    stack: moodsync.technologies,
+    facts: [
+      { label: "Images processed", value: "10K+" },
+      { label: "Accuracy", value: "77%" },
+    ],
+    href: firstLink(moodsync),
+    visual: <WaveVisual />,
+  },
+  {
+    title: sumart.title,
+    category: "NLP · Full-stack",
+    year: "2023",
+    summary: "An article summariser built with Next.js, TypeScript and the OpenAI API.",
+    description:
+      "Built an article summariser on Next.js and TypeScript that calls the OpenAI API for concise summaries. Summaries are stored in MongoDB, and usage is charted with Chart.js.",
+    stack: ["Next.js", "TypeScript", "OpenAI API", "MongoDB", "Tailwind CSS", "Chart.js"],
+    facts: [],
+    visual: <AIVisual />,
+  },
+  {
+    title: satellite.title,
+    category: "Geospatial · Remote sensing",
+    year: "2023",
+    summary: "Classifying satellite imagery for geospatial analysis with deep learning models.",
+    description:
+      "Trained TensorFlow and PyTorch models to classify satellite imagery for geospatial applications. Prepared and processed the imagery with GDAL, scikit-image and Google Earth Engine, and visualised results with Folium and Matplotlib.",
+    stack: ["TensorFlow", "PyTorch", "OpenCV", "GDAL", "Earth Engine", "Folium"],
+    facts: [],
+    href: firstLink(satellite),
+    visual: <SatelliteVisual />,
+  },
+];
+
+const ideFiles: IdeFile[] = [
+  {
+    name: "languages.ts",
+    code: `// What I write day to day, and in contests
+export const languages = [
+  "Java",        // services and Spring Boot
+  "C++",         // data structures and algorithms
+  "Python",      // ML pipelines and tooling
+  "SQL",
+  "TypeScript",
+  "JavaScript",
+] as const;`,
+  },
+  {
+    name: "backend.ts",
+    code: `export const backend = {
+  frameworks: ["Spring Boot", "REST APIs"],
+  streaming: ["Apache Kafka"],
+  observability: ["Fluent Bit", "Grafana Loki", "logs · traces · metrics"],
+  cloud: ["AWS", "GCP"],
+  delivery: ["Docker", "Jenkins", "CI/CD", "Linux"],
+};`,
+  },
+  {
+    name: "data.ts",
+    code: `export const data = {
+  databases: ["MySQL", "MongoDB"],
+  logs: ["Fluent Bit", "Grafana Loki"],
+  // trade and telemetry events, every day
+  volume: "millions of events",
+};`,
+  },
+  {
+    name: "ml.ts",
+    code: `export const ml = {
+  frameworks: ["PyTorch", "TensorFlow", "Keras"],
+  models: ["Vision Transformers", "CNNs"],
+  vision: ["OpenCV"],
+  focus: ["data pipelines", "inference latency"],
+};`,
+  },
+  {
+    name: "practices.md",
+    code: `# Concepts I work with
+
+- Distributed systems and system design
+- Data pipelines and event streaming
+- Observability: logs, dashboards, alerting
+- The full SDLC, from design to production
+- Debugging production issues across regions`,
+  },
+];
+
+const terminal = [
+  { cmd: "cat focus.txt", out: ["backend systems · distributed infrastructure · applied ML"] },
+  { cmd: "leetcode --stats", out: ["1000+ problems solved", "peak rating 1587 · top 9% globally"] },
+  { cmd: "whoami", out: ["associate engineer @ morgan stanley · mumbai"] },
+];
+
+function Block({ id, children, className = "" }: { id: string; children: ReactNode; className?: string }) {
+  return (
+    <section id={id} className={`scroll-mt-6 py-14 md:py-20 ${className}`}>
+      <div className="mx-auto max-w-6xl px-5 md:px-8">{children}</div>
+    </section>
+  );
+}
 
 export default function Page() {
+  const [ms] = DATA.work;
+  const school = DATA.education[0];
+  const certs = DATA.hackathons.map((h) => {
+    const link = (h.links as readonly { href: string }[])[0]?.href;
+    return {
+      title: h.title,
+      description: h.description,
+      image: h.image,
+      dates: h.dates,
+      link: link && !link.includes("github.com/justinmichaud") ? link : undefined,
+    };
+  });
+
   return (
-    <main className="flex flex-col min-h-[100dvh] space-y-10">
-      <section id="hero">
-        <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 flex justify-between">
-            <div className="flex-col flex flex-1 space-y-1.5">
-              <div className="flex items-center gap-2">
-                <BlurFadeText
-                  delay={BLUR_FADE_DELAY}
-                  className="font-display text-3xl font-bold tracking-tight sm:text-5xl xl:text-6xl/none"
-                  yOffset={8}
-                  text={`Hi, I'm ${DATA.name.split(" ")[0]}`}
-                />
-                <span
-                  role="img"
-                  aria-label="waving hand"
-                  className="inline-block origin-[70%_70%] animate-wave text-3xl sm:text-5xl xl:text-6xl"
-                >
-                  👋
-                </span>
-              </div>
-              <BlurFadeText
-                className="font-display max-w-[600px] text-base text-muted-foreground md:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text={DATA.description}
-              />
-            </div>
-            <BlurFade delay={BLUR_FADE_DELAY}>
-              <Avatar className="size-28 border">
-                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
-                <AvatarFallback>{DATA.initials}</AvatarFallback>
-              </Avatar>
-            </BlurFade>
-          </div>
+    <main className="font-satoshi min-h-screen bg-s-bg font-medium text-s-fg antialiased selection:bg-[#cd1c18]/30">
+      <DynamicIsland />
+      <TopBar name={DATA.name} location={DATA.location} />
+
+      <section id="about" className="scroll-mt-6 pb-10 pt-8 md:pt-10">
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <ProfileBento
+            name={DATA.name}
+            avatar={DATA.avatarUrl}
+            bio="Backend and machine learning engineer. I build global observability for trading platforms at Morgan Stanley, where I work full time after a year as a technology apprentice."
+            location={DATA.location}
+            email={DATA.contact.email}
+            socials={socials}
+            current={{
+              company: ms.company,
+              title: "Associate Engineer",
+              team: "Global observability · Order Pulse",
+              start: ms.start,
+            }}
+            education={{ school: school.school, degree: "BTech, Computer Science", start: school.start, end: school.end, cgpa: "9.1" }}
+            leetcode={{ solved: "1000+", peak: DATA.leetcode.peak, contest: DATA.leetcode.contest }}
+          />
         </div>
       </section>
-      <section id="about">
-        <BlurFade delay={BLUR_FADE_DELAY * 3}>
-          <h2 className="text-xl font-bold">About</h2>
-        </BlurFade>
-        <BlurFade delay={BLUR_FADE_DELAY * 4}>
-          <Markdown className="prose max-w-full text-pretty font-sans text-sm text-muted-foreground dark:prose-invert">
-            {DATA.summary}
-          </Markdown>
-        </BlurFade>
-      </section>
-      <section id="work">
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 5}>
-            <h2 className="text-xl font-bold">Work Experience</h2>
-          </BlurFade>
-          {DATA.work.map((work, id) => (
-            <BlurFade
-              key={work.company}
-              delay={BLUR_FADE_DELAY * 6 + id * 0.05}
-            >
-              <ResumeCard
-                key={work.company}
-                logoUrl={work.logoUrl}
-                altText={work.company}
-                title={work.company}
-                subtitle={work.title}
-                href={work.href}
-                badges={work.badges}
-                period={`${work.start} - ${work.end ?? "Present"}`}
-                description={work.description}
-              />
-            </BlurFade>
-          ))}
-        </div>
-      </section>
-      <section id="education">
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 7}>
-            <h2 className="text-xl font-bold">Education</h2>
-          </BlurFade>
-          {DATA.education.map((education, id) => (
-            <BlurFade
-              key={education.school}
-              delay={BLUR_FADE_DELAY * 8 + id * 0.05}
-            >
-              <ResumeCard
-                key={education.school}
-                href={education.href}
-                logoUrl={education.logoUrl}
-                altText={education.school}
-                title={education.school}
-                subtitle={education.degree}
-                badges={education.badges}
-                period={`${education.start} - ${education.end}`}
-              />
-            </BlurFade>
-          ))}
-        </div>
-      </section>
-      <section id="skills">
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 9}>
-            <h2 className="text-xl font-bold">Skills</h2>
-          </BlurFade>
-          <div className="flex flex-wrap gap-1">
-            {DATA.skills.map((skill, id) => (
-              <BlurFade key={skill} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                <Badge
-                  key={skill}
-                  className="cursor-default transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md"
-                >
-                  {skill}
-                </Badge>
-              </BlurFade>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section id="achievements">
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 11}>
-            <h2 className="text-xl font-bold">Achievements</h2>
-          </BlurFade>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {DATA.achievements.map((achievement, id) => (
-              <BlurFade
-                key={achievement.title}
-                delay={BLUR_FADE_DELAY * 12 + id * 0.05}
-              >
-                <Card className="flex h-full items-start gap-3 p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg">
-                  <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-foreground/10 text-foreground">
-                    {achievement.icon === "trophy" ? (
-                      <TrophyIcon className="size-4" />
-                    ) : (
-                      <Code2Icon className="size-4" />
-                    )}
-                  </div>
-                  <div className="space-y-1">
-                    <h3 className="text-sm font-semibold">
-                      {achievement.title}
-                    </h3>
-                    <p className="text-xs text-muted-foreground sm:text-sm">
-                      {achievement.description}
-                    </p>
-                  </div>
-                </Card>
-              </BlurFade>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section id="projects">
-        <div className="space-y-12 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 13}>
-            <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-                  My Projects
-                </div>
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                  Check out my latest work
-                </h2>
-                <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  I&apos;ve worked on a variety of projects, from simple
-                  websites to complex web applications. Here are a few of my
-                  favorites.
-                </p>
-              </div>
-            </div>
-          </BlurFade>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto">
-            {DATA.projects.map((project, id) => (
-              <BlurFade
-                key={project.title}
-                delay={BLUR_FADE_DELAY * 14 + id * 0.05}
-              >
-                <ProjectCard
-                  href={project.href}
-                  key={project.title}
-                  title={project.title}
-                  description={project.description}
-                  dates={project.dates}
-                  tags={project.technologies}
-                  image={project.image}
-                  video={project.video}
-                  links={project.links}
-                />
-              </BlurFade>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section id="hackathons">
-        <div className="space-y-12 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 15}>
-            <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-                  Hackathons
-                </div>
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                  I like building things
-                </h2>
-                <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  During my time in university, I attended{" "}
-                  {DATA.hackathons.length}+ hackathons. People from around the
-                  country would come together and build incredible things in 2-3
-                  days. It was eye-opening to see the endless possibilities
-                  brought to life by a group of motivated and passionate
-                  individuals.
-                </p>
-              </div>
-            </div>
-          </BlurFade>
-          <BlurFade delay={BLUR_FADE_DELAY * 16}>
-            <ul className="mb-4 ml-4 divide-y divide-dashed border-l">
-              {DATA.hackathons.map((project, id) => (
-                <BlurFade
-                  key={project.title + project.dates}
-                  delay={BLUR_FADE_DELAY * 17 + id * 0.05}
-                >
-                  <HackathonCard
-                    title={project.title}
-                    description={project.description}
-                    location={project.location}
-                    dates={project.dates}
-                    image={project.image}
-                    links={project.links}
-                  />
-                </BlurFade>
-              ))}
-            </ul>
-          </BlurFade>
-        </div>
-      </section>
-      <section id="contact">
-        <div className="grid items-center justify-center gap-4 px-4 text-center md:px-6 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 18}>
-            <div className="space-y-3">
-              <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-                Contact
-              </div>
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                Get in Touch
-              </h2>
-              <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Want to chat? Just shoot me a{" "}
-                <Link
-                  href={`mailto:${DATA.contact.email}`}
-                  className="text-blue-500 hover:underline"
-                >
-                  direct email
-                </Link>{" "}
-                or connect on{" "}
-                <Link
-                  href={DATA.contact.social.LinkedIn.url}
-                  className="text-blue-500 hover:underline"
-                >
-                  LinkedIn
-                </Link>{" "}
-                and I&apos;ll respond whenever I can. I will ignore all
-                soliciting.
-              </p>
-            </div>
-          </BlurFade>
-        </div>
-      </section>
+
+      <Block id="work">
+        <PortfolioHead index="01" label="Projects" title="Selected projects" note="Open a project to read the full case study." />
+        <ProjectGrid projects={projects} />
+      </Block>
+
+      <Block id="experience">
+        <PortfolioHead index="02" label="Experience" title="Where I've worked" note="Engineering roles first, then leadership and campus roles." />
+        <ExperienceStory engineering={DATA.work.slice(0, 3)} other={DATA.work.slice(3)} />
+      </Block>
+
+      <Block id="skills">
+        <PortfolioHead index="03" label="Skills" title="Skills and tools" note="Open a file in the editor to look around." />
+        <Ide files={ideFiles} terminal={terminal} />
+      </Block>
+
+      <Block id="certificates">
+        <PortfolioHead index="04" label="Certificates" title="Certificates and achievements" />
+        <CertificateFan certs={certs} achievements={[...DATA.achievements]} />
+      </Block>
+
+      <Block id="contact">
+        <PortfolioHead index="05" label="Contact" title="Get in touch" />
+        <ContactCard email={DATA.contact.email} socials={socials} />
+      </Block>
+
+      <FooterLine name={DATA.name} />
+      <Dock socials={socials} email={DATA.contact.email} />
     </main>
   );
 }
